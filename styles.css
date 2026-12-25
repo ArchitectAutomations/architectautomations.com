@@ -1,4 +1,4 @@
-/* Architect Automations, X brand (2026-11-10).
+/* Architect Automations, X brand (2026-11-10; one-offer clean-up 2026-12-24).
    Cream paper, warm ink, one serif (EB Garamond) with true small caps for labels.
    Red #e2231a only as a thin ruled line, never as text or fill. No scripts, no motion. */
 /* Self-hosted fonts (SIL OFL 1.1, see fonts/LICENSE.txt). Latin subset; no third-party requests. */
@@ -50,6 +50,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 }
 
 /* Masthead: the outlined wordmark, a thin red rule under it */
+.masthead a { display: block; width: min(100%, 26rem); }
+.masthead a .wordmark { width: 100%; }
 .masthead {
   padding: var(--s4) var(--gutter) var(--s3);
   border-bottom: 1px solid var(--red);
@@ -159,27 +161,11 @@ h1 {
 .line li:last-child::after { display: none; }
 .word { font-weight: 600; letter-spacing: 0.08em; }
 
-/* Packages */
-.packages { list-style: none; padding: 0; counter-reset: pkg; max-width: 40rem; }
-.packages li {
-  counter-increment: pkg;
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  column-gap: var(--s2);
-  padding: var(--s3) 0;
-  border-top: 1px solid var(--rule);
-}
-.packages li:first-child { border-top: 0; padding-top: 0; }
-.packages li::before {
-  content: counter(pkg, upper-roman);
-  grid-row: 1 / span 2;
-  font-size: 1.5rem;
-  line-height: 1.6rem;
-  font-weight: 500;
-  color: var(--soft);
-}
-.packages h3 { font-size: 1.375rem; line-height: 1.6rem; font-weight: 600; }
-.packages p { margin-top: var(--s1); max-width: 32rem; }
+/* What you get: one offer, its name beside its description */
+.single { max-width: 40rem; }
+.single h3 { font-size: 1.375rem; line-height: 1.6rem; font-weight: 600; }
+.with { font-family: "Cormorant SC", var(--serif); font-weight: 600; letter-spacing: 0.06em; font-size: 1.0625rem; color: var(--soft); }
+.single > p { margin-top: var(--s2); max-width: 32rem; text-wrap: pretty; }
 .note { max-width: var(--measure); margin-top: var(--s3); font-size: 1.0625rem; color: var(--soft); }
 
 /* Who it is for */
@@ -199,7 +185,7 @@ h1 {
 .rows { list-style: none; padding: 0; max-width: var(--measure); }
 .rows li { padding: 0.625rem 0; border-top: 1px solid var(--rule); }
 .rows li:last-child { border-bottom: 1px solid var(--rule); }
-.lead + .rows { margin-top: var(--s3); }
+.lead + .rows, .lead + .trades { margin-top: var(--s3); }
 
 /* Timeline */
 .table { max-width: var(--measure); }
@@ -221,6 +207,7 @@ h1 {
 .seal { display: block; width: 4.5rem; height: auto; margin-top: var(--s4); }
 
 /* Contact */
+.contact .cta { margin: 0 0 var(--s4); }
 .address {
   margin-top: var(--s1);
   font-size: clamp(1.5rem, 0.9rem + 3vw, 2.5rem);
@@ -244,10 +231,8 @@ h1 {
 /* Laptop and up */
 @media (min-width: 48rem) {
   .stance { padding-top: var(--s12); padding-bottom: var(--s8); }
-  .packages li { grid-template-columns: 3.5rem 12rem 1fr; padding: var(--s4) 0; }
-  .packages li::before { grid-row: 1; }
-  .packages p { margin-top: 0; }
-  .packages li:first-child { padding-top: 0; }
+  .single { display: grid; grid-template-columns: 12rem 1fr; column-gap: var(--s4); }
+  .single > p { margin-top: 0; }
   .trades { grid-template-columns: repeat(3, 1fr); }
 }
 
